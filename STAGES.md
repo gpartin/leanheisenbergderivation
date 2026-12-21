@@ -59,3 +59,21 @@ Do not recast other historical actions as this one.
 The mathematical comparison is the discrete uncertainty literature,
 including [Fernández-Bertolin](https://arxiv.org/abs/1402.5016).
 No external theorem about this particular C19 readout is assumed.
+
+## Discovery and progress
+
+The owner preflight covers 23 checkouts. The C19Core spatial remainder
+bound applies to Fourier modes. This project instead needs a pointwise
+operator identity and packet estimates. The public C19Core snapshot
+`0bf8f898a7d44ce08b3eb03e52262fed489e6a40` was searched for prior work.
+The compiled proofs use the workspace pin above. The finite-lattice
+directional gap in LeanLorentzInvariance at
+`94c3efda9308da76dadab1518737b65802139dff` is a reason to keep translations
+explicit. The exterior tail, aligned mass shell and optical front tests
+require histories or special preparations and do not supply the inequality.
+
+Stages 1 and 2 passed. The source proves `spring_derivative`,
+`response_affine`, `unit_slope_iff`, `commutator`, `constant_response`
+and `spike_response`. Stage 3 starts by moving a lattice translation
+across a finite-support inner product using its opposite direction.
+The support of the translated packet must travel with the summation index.
