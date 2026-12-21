@@ -1,0 +1,10 @@
+name = "LeanHeisenbergDerivation"
+defaultTargets = ["LeanHeisenbergDerivation"]
+
+[[lean_lib]]
+name = "LeanHeisenbergDerivation"
+
+[[require]]
+name = "C19Core"
+git = "https://github.com/gpartin/C19Core.git"
+rev = "256162ba4119650411258c4776638458ad21a481"
