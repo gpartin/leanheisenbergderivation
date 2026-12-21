@@ -31,3 +31,23 @@ run_cmd do
 #print axioms C19Heisenberg.response_affine
 #print axioms C19Heisenberg.commutator
 #print axioms C19Heisenberg.spike_response
+#check C19Heisenberg.packetOf
+#print axioms C19Heisenberg.packetOf
+#check C19Heisenberg.Packet.symmetric
+#print axioms C19Heisenberg.Packet.symmetric
+#check C19Heisenberg.Packet.heisenberg
+#print axioms C19Heisenberg.Packet.heisenberg
+#check C19Heisenberg.Packet.spring_eq
+#print axioms C19Heisenberg.Packet.spring_eq
+#check C19Heisenberg.Packet.native_bound
+#print axioms C19Heisenberg.Packet.native_bound
+#check C19Heisenberg.bound_limit
+#print axioms C19Heisenberg.bound_limit
+#check C19Heisenberg.continuum
+#print axioms C19Heisenberg.continuum
+#check C19Heisenberg.limiting_spreads
+#print axioms C19Heisenberg.limiting_spreads
+#check C19Heisenberg.cube_long_wave
+#print axioms C19Heisenberg.cube_long_wave
+#check C19Heisenberg.cube_bound_limit
+#print axioms C19Heisenberg.cube_bound_limit

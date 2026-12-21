@@ -77,3 +77,63 @@ Stages 1 and 2 passed. The source proves `spring_derivative`,
 and `spike_response`. Stage 3 starts by moving a lattice translation
 across a finite-support inner product using its opposite direction.
 The support of the translated packet must travel with the summation index.
+
+## Stage 3–4 working plan and reuse audit
+
+The HEIS-BOUND preflight for this work started at owner revision
+`fcee16ad3e4e4235960da0917e9663638da2f634` with C19Workspace
+`9d279bc01a37b62dc921368bac5083534bb66415`. Keep all pins above.
+Use the existing `C19Heisenberg.commutator`, `second`, `response_formula`
+and the C19 reverse-direction lemmas directly. Use Mathlib finite sums,
+translation equivalences and `Real.sum_mul_le_sqrt_mul_sqrt`. Generalize
+from pointwise fields to arbitrary normalized finite support on ℤ³.
+Sum on a finite set containing that support and all its one-step translates.
+Reindex via the infinite lattice, so no periodic seam or lost boundary term
+is allowed. Center both operators, use symmetry to remove the means, then
+bound the imaginary part. For Stage 4 expand the squared differences, use
+the exact second moment, compare the directional energy with the sum over
+all bonds, and exhibit normalized expanding cubes with a negligible boundary.
+
+The local Lorentz packet results at
+`94c3efda9308da76dadab1518737b65802139dff` assume a dispersion branch
+and time history. The Dirac finite-field theorem at the pin above is a
+Fourier reconstruction. Neither supplies a packet uncertainty inequality.
+The Dirac Noether counterexamples at that pin rule out identifying the
+squared norm with general mixed-frequency phase charge. The population
+and carrier bounds in LeanDarkEnergyDerivation
+`5784648612342c54cf701dff215f066fd07ae6b1` concern temporal or background
+hypotheses and are not used here. The packet norm is mathematical.
+No history, background selection or SI conversion enters this argument.
+
+For the Stage 4 action check, reuse `LeanDirac.chi_bond_state_line_exact`,
+`substrateChiSpringBond` and `infiniteC19Bond` at the C19Core pin above.
+Isolate the exact even response to adding and subtracting a packet on
+one χ component of any field pair. The centered *time* equations and
+the zero-Ψ and rest-shell counterexamples concern different derivatives.
+They cannot establish this spatial identity. Compare positive reciprocal
+rescalings of position and momentum before passing to limits.
+
+## HEIS-BOUND outcome
+
+All four mathematical stages pass within the scope above. The original
+source for Stages 1 and 2 is preserved in `Geometry.lean` and the library
+root imports all modules. The C19Core revision and action are unchanged.
+
+* **Stage 3** uses `packetOf` to construct a window for any finite support.
+  `Packet.full_spreads` checks that the centered fields vanish outside it.
+  `Packet.symmetric` reverses shifted summands on the whole lattice.
+  `Packet.uncertainty` bounds the product from below using the magnitude
+  of the overlap expectation. `Packet.heisenberg` evaluates that bound.
+* **Stage 4** uses `Packet.exact_overlap`, `Packet.energy_bound` and
+  `Packet.spring_eq` to connect the error to the native directed bonds.
+  `bound_limit` proves that the bound tends to one half even if the chosen
+  coordinate axis varies along the sequence. `continuum` gives an eventual
+  lower bound simultaneously for the three axes. `limiting_spreads` covers
+  convergent reciprocal rescalings. `cube_long_wave` and `cube_bound_limit`
+  supply an explicit family and its limiting bound.
+
+The existing `spike_response` control remains essential. At fixed lattice
+spacing, the packet concentrated on one site has zero position spread.
+The continuum statement requires smoothness in the precise sense of
+vanishing normalized bond differences. It is a statement about a lower
+bound, with no assertion that every product converges or attains it.
