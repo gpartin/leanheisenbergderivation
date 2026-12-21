@@ -92,11 +92,58 @@ not make $E$ vanish. The proof does not identify all continuum wavefunctions
 with lattice packets, establish sharpness by an attaining sequence, or
 derive the value of Planck's constant.
 
+## Does this agree with the free Dirac electron?
+
+**Yes in the long-wavelength limit. Exact agreement at every lattice
+wavelength fails.** The comparison uses the same complex phase convention
+and natural units as the Dirac derivation.
+
+[Symbol](LeanHeisenbergDerivation/Symbol.lean) applies the original operator
+to a wave with phase $k \cdot x$. Opposite neighbors cancel the cosine
+terms. The remaining real multiplier is
+
+$$
+p_a(k) = \frac{1}{12} \sum_d w_d d_a \sin(k \cdot d).
+$$
+
+[Current](LeanHeisenbergDerivation/Current.lean) proves a local identity for
+an arbitrary transverse component, including interference. The real part of
+the conjugate field times its momentum readout equals the oriented native
+phase flux divided by 12, with the Dirac project's positive-charge convention.
+For a plane wave of two-channel amplitude $q$, the flux is exactly
+$12 p_a(k) \lVert q\rVert^2$.
+
+[Dirac](LeanHeisenbergDerivation/Dirac.lean) takes the same positive-frequency
+mode through the existing four-component spectral readout at mass 19. For
+any nonzero spin amplitude, its Dirac density and current give
+$E J_a/(c_{19}^2 \rho)=k_a$ with $c_{19}^2=12$. The Hamiltonian uses
+$c_{19} k_a$. The speed conversion is already in the Dirac project.
+
+* At $k_a=\pi/2$ along one axis the operator returns 1. This is a
+  four-site wavelength counterexample on every axis.
+* If $|k_b|\le r$ on all axes and $t>0$, the error in $p_a(tk)/t$
+  relative to the target $k_a$ is at most $4 r^3 t^2/3$ in absolute value.
+  The limit therefore matches the Dirac momentum even after removing the
+  common small scale.
+* For finite Fourier sums, `same_native_state` keeps the original evolution
+  remainder and bounds the spatial error at every site and component by
+  $4 r^3/3$ times the sum of the absolute component amplitudes within the
+  frequency band. This is an absolute bound, including at interference nodes.
+
+These statements concern the free transverse sector. The positive-frequency
+comparison uses the continuum mass shell in the spectral readout. The exact
+lattice generator retains its correction. Plane waves on the infinite grid
+are outside the normalized finite-support packet class used in Stages 3–4.
+The result identifies the continuum operator in the model. It leaves open a
+measured momentum distribution for a localized electron, a general mixed
+frequency charge interpretation and calibration in SI units.
+
 ## Reproduce
 
 Install Lean through elan. The toolchain is Lean 4.36.0. Lake pins
 [C19Core](https://github.com/gpartin/C19Core/tree/256162ba4119650411258c4776638458ad21a481)
-and its transitive dependencies. C19Workspace and LeanPool are unnecessary
+and [LeanDiracDerivation](https://github.com/gpartin/LeanDiracDerivation/tree/3dea633b9ffa47e35a7635211b951ea493977ada)
+with the same core revision. C19Workspace and LeanPool are unnecessary
 to build the proofs.
 
 ```sh

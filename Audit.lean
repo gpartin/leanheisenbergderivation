@@ -51,3 +51,35 @@ run_cmd do
 #print axioms C19Heisenberg.cube_long_wave
 #check C19Heisenberg.cube_bound_limit
 #print axioms C19Heisenberg.cube_bound_limit
+#check C19Heisenberg.momentum_character
+#print axioms C19Heisenberg.momentum_character
+#check C19Heisenberg.finite_spacing_gap
+#print axioms C19Heisenberg.finite_spacing_gap
+#check C19Heisenberg.local_bond_identity
+#print axioms C19Heisenberg.local_bond_identity
+#check C19Heisenberg.native_flux
+#print axioms C19Heisenberg.native_flux
+#check C19Heisenberg.current_error
+#print axioms C19Heisenberg.current_error
+#check C19Heisenberg.momentum_error
+#print axioms C19Heisenberg.momentum_error
+#check C19Heisenberg.scaled_error
+#print axioms C19Heisenberg.scaled_error
+#check C19Heisenberg.momentum_limit
+#print axioms C19Heisenberg.momentum_limit
+#check C19Heisenberg.spinor_readings
+#print axioms C19Heisenberg.spinor_readings
+#check C19Heisenberg.dirac_momentum
+#print axioms C19Heisenberg.dirac_momentum
+#check C19Heisenberg.electron_gap
+#print axioms C19Heisenberg.electron_gap
+#check C19Heisenberg.electron_limit
+#print axioms C19Heisenberg.electron_limit
+#check C19Heisenberg.hamiltonian_limit
+#print axioms C19Heisenberg.hamiltonian_limit
+#check C19Heisenberg.spectral_error
+#print axioms C19Heisenberg.spectral_error
+#check C19Heisenberg.spectral_bound
+#print axioms C19Heisenberg.spectral_bound
+#check C19Heisenberg.same_native_state
+#print axioms C19Heisenberg.same_native_state

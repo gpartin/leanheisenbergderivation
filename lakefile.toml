@@ -9,5 +9,10 @@ name = "C19Core"
 git = "https://github.com/gpartin/C19Core.git"
 rev = "256162ba4119650411258c4776638458ad21a481"
 
+[[require]]
+name = "LeanDiracDerivation"
+git = "https://github.com/gpartin/LeanDiracDerivation.git"
+rev = "3dea633b9ffa47e35a7635211b951ea493977ada"
+
 [leanOptions]
 warningAsError = true

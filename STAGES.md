@@ -29,7 +29,7 @@ Do not recast other historical actions as this one.
   `LeanDirac.c19_reverse_coord`, `c19_reverse_weight`,
   `c19_first_moment_zero` and `c19_second_moment_isotropic` from the same pin.
   Check the neighbor maps agree before using the stencil and incident APIs together.
-* The Dirac plane-wave result at `3dea633b9ffa47e35a7635211b951ea493977ada`
+* For Stages 1–4 the Dirac plane-wave result at `3dea633b9ffa47e35a7635211b951ea493977ada`
   has different hypotheses. Do not import a particle state or infer momentum
   measurement from its dispersion relation. Reuse the geometry directly.
   Mathlib is pinned to `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`.
@@ -137,3 +137,44 @@ spacing, the packet concentrated on one site has zero position spread.
 The continuum statement requires smoothness in the precise sense of
 vanishing normalized bond differences. It is a statement about a lower
 bound, with no assertion that every product converges or attains it.
+
+## Momentum identification · V3.7, free transverse vacuum
+
+Working baseline f8339c10dcb33e900e5dec908e2bcab4749b5303.
+Reuse C19Core 256162ba4119650411258c4776638458ad21a481
+(cubic_character_neighbor, c19_reverse_coord, c19_reverse_weight)
+with response_formula, unit_slope_iff and weight_sum. Derive the character
+multiplier and check an axial finite-spacing obstruction.
+Import LeanDiracDerivation 3dea633b9ffa47e35a7635211b951ea493977ada
+(uniform_native_positive_axis_flux_eq_finite_c19,
+finite_c19_current_remainder_bound, normalized_positive_frequency_density,
+native_plane_wave_flux_is_dirac_current_plus_remainder,
+finiteDiracField and finiteDiracSpatialDerivative). Public search also saw
+04b9938dda. Use the workspace revision sharing the identical core.
+Compare the same free mode and spin on the infinite lattice, in lattice
+units, then test convergence after dividing by the long-wave scale.
+Keep current identification on the positive-frequency branch because
+canonical_noether_scope_is_positive_frequency_only excludes the unrestricted
+claim. The aligned rest obstructions in LeanLorentzInvariance 94c3efda93
+also caution against exact continuum kinematics at finite spacing.
+No change to either native equation, time update, SI calibration or physical
+particle identification.
+
+### Comparison and scope
+
+The C19 multiplier comes from applying the existing operator to a character.
+The positive-frequency comparison uses the imported spectral current on the
+same two-channel input. The full field bound retains all four components and
+the evolution remainder. No changes to V3.7 or earlier proof statements.
+
+Issue: Exact equality with the Dirac momentum at every wavelength fails.
+Why it matters: Finite-spacing uncertainty uses the actual C19 operator.
+Symptoms: At a four-site wavelength along any axis, its multiplier is 1 and
+the spatial Dirac momentum in lattice units is π/2.
+Expected symptoms: Universal equality would give π/2 on this same mode.
+Root cause: The finite differences compare translated phases. Reversing the
+bonds cancels cosines and leaves a sine, which agrees with its argument only
+to leading order near zero.
+Corrective action: Keep the finite-spacing correction and use the proved
+scaled limit for the free Dirac identification. A measured momentum law for
+localized electrons would require a further packet and measurement argument.
