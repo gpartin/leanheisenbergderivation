@@ -12,6 +12,9 @@ cubic lattice. It does not require a cosmological background or a simulation.
 | 2 | Exact position–momentum commutator for all axis pairs, constant and single-site controls | Proved |
 | 3 | Centered uncertainty inequality for normalized packets | Proved |
 | 4 | Long-wavelength lower bound of one half | Proved |
+| 5 | Conditional uniqueness from the native current | Proved |
+| 6 | Four-component uncertainty after interference | Proved |
+| 7 | Optimality and attainment in the limit on localized rest spinors | Proved |
 
 ## What the first two stages establish
 
@@ -89,8 +92,7 @@ geometry. No fitted parameter or additional term enters the action.
 
 The limit here is a sequence of long-wave packets. Refinement alone need
 not make $E$ vanish. The proof does not identify all continuum wavefunctions
-with lattice packets, establish sharpness by an attaining sequence, or
-derive the value of Planck's constant.
+with lattice packets, or derive the value of Planck's constant.
 
 ## Does this agree with the free Dirac electron?
 
@@ -138,6 +140,57 @@ The result identifies the continuum operator in the model. It leaves open a
 measured momentum distribution for a localized electron, a general mixed
 frequency charge interpretation and calibration in SI units.
 
+## Stronger results
+
+### What fixes the observable?
+
+[Unique](LeanHeisenbergDerivation/Unique.lean) tests a proposed operator on
+all complex fields. Require that its output ignore additive constant field
+offsets and reproduce the transverse phase current at each site. Set the
+units by assigning a reading of one at the origin to a unit imaginary ramp
+with unit real offset. The theorem tests the same operator on two reference
+phases to recover its real and imaginary parts. No assumption of linearity
+of the proposed alternative is necessary. The reference fields are tests
+of the operator.
+
+### Which electron packets are covered?
+
+[Spin](LeanHeisenbergDerivation/Spin.lean) sums all four spinor components
+with one total squared norm and one pair of means. Components may vanish.
+The theorem applies to every nonzero finite-support four-component snapshot
+on the infinite lattice when the summation window includes the stencil halo.
+It bounds the spread product by half the absolute value of one minus the
+normalized directional difference divided by 24.
+
+`dirac_uncertainty` first combines the spectral modes using the existing
+free Dirac map at mass 19. A finite envelope then localizes this sum.
+The calculation takes differences of the entire product, including at the
+edge. Interference is retained in the spinor density. Native phase charge
+is never substituted for that density pointwise.
+
+### Why exactly one half?
+
+[Binomial](LeanHeisenbergDerivation/Binomial.lean) uses the product of three
+rows of binomial coefficients, normalized in squared norm. On row $n≥1$ the
+second moment about $n/2$ is $n^2/(8n-4)$ along each coordinate. One forward
+difference has squared norm $2/(n+1)$. [Axis](LeanHeisenbergDerivation/Axis.lean)
+pairs reflected face and edge terms and bounds the momentum variance by
+that difference. The squared product is therefore at most
+$n^2/((4n-2)(n+1))≤1/4$. The earlier lower bound tends to one half.
+[Optimal](LeanHeisenbergDerivation/Optimal.lean) proves convergence of the
+product itself and rules out every larger asymptotic constant.
+
+[Polarized](LeanHeisenbergDerivation/Polarized.lean) applies the same envelopes
+to the actual free rest spinor, with arbitrary nonzero two-channel polarization.
+Both the product and its bound tend to one half on this same sequence.
+The envelope specifies initial data. Localization can mix frequency sectors.
+There is no assumption that it remains a pure positive-energy state or
+keeps its shape in time.
+
+These are mathematical statements about the defined spreads. A physical
+detector law, the Born rule and the value of Planck's constant remain
+outside the claim.
+
 ## Reproduce
 
 Install Lean through elan. The toolchain is Lean 4.36.0. Lake pins
@@ -155,3 +208,7 @@ The verifier builds the library and checks the compiled declarations in
 every local proof module. Only the standard Lean axioms `propext`,
 `Classical.choice` and `Quot.sound` are allowed. C19Workspace can also run
 `python -X utf8 c19.py verify leanheisenbergderivation` at its registered pin.
+
+## License
+
+[MIT](LICENSE) © 2026 G. D. Partin.

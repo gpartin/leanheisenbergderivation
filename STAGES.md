@@ -178,3 +178,39 @@ to leading order near zero.
 Corrective action: Keep the finite-spacing correction and use the proved
 scaled limit for the free Dirac identification. A measured momentum law for
 localized electrons would require a further packet and measurement argument.
+
+## Strengthening review v1.1.0
+
+Baseline f79897250ee5803638298b65c9f8cc05cf4b6a5e and the same pinned
+C19Core 256162ba4119650411258c4776638458ad21a481 and
+LeanDiracDerivation 3dea633b9ffa47e35a7635211b951ea493977ada.
+Import local_bond_identity, Packet.centered_identity and Packet.exact_overlap.
+Use the native scalar transverse current for all inputs and constant
+reference phases to resolve uniqueness. Generalize centered uncertainty
+to one total four-component norm after coherent superposition using the
+actual canonicalSpectralMomentumReadout. Keep the interference in
+positive_packet_pointwise_native_density_is_not_dirac_density. The
+periodic_integrated_positive_packet_charge_bridge only controls totals.
+Prove optimality using binomial recurrence, summation by parts and C19
+reflection. Infinite lattice, finite support, natural units. No dynamics
+or detector assumption beyond the explicitly stated readout class.
+
+### Acceptance and adversarial checks
+
+5. Require the local flux on every field including reference phases. Determine
+   the gain with a unit phase slope. Show why a phase-current identity alone
+   leaves an imaginary diagonal ambiguity. No detector law follows.
+6. For an arbitrary nonzero finitely supported four-component spinor include
+   the complete stencil halo, apply one center and one normalization, and
+   keep all interference before computing spreads. Use the actual spectral
+   map for the mass-19 free branch. The envelope is an input at one instant.
+7. Prove optimality on all three axes with a binomial recurrence, shift
+   identities and reflection of the directed edges. Transfer to an arbitrary
+   polarization of the free rest mode with a common envelope. This is
+   optimality in the long-wave limit. A one-site spike retains zero position
+   spread. No finite-spacing lower bound of one half is asserted.
+
+Gate coverage is in Audit.lean. A passed snapshot theorem does not assert
+that localization preserves a positive-frequency subspace, that the
+envelope travels without deformation, or that Dirac density equals
+pointwise native charge. The moment definition uses the spinor norm.

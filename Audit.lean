@@ -83,3 +83,31 @@ run_cmd do
 #print axioms C19Heisenberg.spectral_bound
 #check C19Heisenberg.same_native_state
 #print axioms C19Heisenberg.same_native_state
+#check C19Heisenberg.represents_momentum
+#print axioms C19Heisenberg.represents_momentum
+#check C19Heisenberg.unique_momentum
+#print axioms C19Heisenberg.unique_momentum
+#check C19Heisenberg.four_component
+#print axioms C19Heisenberg.four_component
+#check C19Heisenberg.intensity_eq
+#print axioms C19Heisenberg.intensity_eq
+#check C19Heisenberg.dirac_uncertainty
+#print axioms C19Heisenberg.dirac_uncertainty
+#check C19Heisenberg.bell_variance
+#print axioms C19Heisenberg.bell_variance
+#check C19Heisenberg.axial_bound
+#print axioms C19Heisenberg.axial_bound
+#check C19Heisenberg.bell_long
+#print axioms C19Heisenberg.bell_long
+#check C19Heisenberg.sharp
+#print axioms C19Heisenberg.sharp
+#check C19Heisenberg.optimal
+#print axioms C19Heisenberg.optimal
+#check C19Heisenberg.rest_eq
+#print axioms C19Heisenberg.rest_eq
+#check C19Heisenberg.dirac_sharp
+#print axioms C19Heisenberg.dirac_sharp
+#check C19Heisenberg.unique_gain
+#print axioms C19Heisenberg.unique_gain
+#check C19Heisenberg.current_ambiguity
+#print axioms C19Heisenberg.current_ambiguity
