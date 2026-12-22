@@ -32,17 +32,9 @@ theorem polarized_center (p : Packet) (z : CubicalCell4) (hz : 0 < cubicalCell4D
     (a : Axis) (A : Field → Field) (hA : A = position a ∨ A = momentum a) :
     center p.s (polarized p z) A = p.mean A := by
   rw [center, polarized_intensity, div_eq_iff hz.ne', mul_comm]
-  have hh (j : Fin 4) (x : Site) : A (channel (polarized p z) j) x = z j * A p.f x := by
-    rcases hA with rfl | rfl
-    · simp only [position, channel, polarized]
-      ring
-    · have he : response a (channel (polarized p z) j) x = z j * response a p.f x := by
-        rw [response_formula, response_formula, Finset.mul_sum]
-        refine Finset.sum_congr rfl fun _ _ => ?_
-        simp only [channel, polarized]
-        ring
-      rw [momentum, momentum, he]
-      ring
+  have hh (j : Fin 4) (x : Site) :
+      A (channel (polarized p z) j) x = z j * A p.f x :=
+    operator_mul a A hA p.f (z j) x
   rw [cubicalCell4Density, Finset.sum_mul]
   refine Finset.sum_congr rfl fun j _ => ?_
   rw [Packet.mean, Packet.dot, Complex.re_sum, Finset.mul_sum]

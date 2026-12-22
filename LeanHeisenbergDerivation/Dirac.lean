@@ -1,5 +1,6 @@
 import LeanHeisenbergDerivation.Current
 import LeanDirac.CanonicalSpectralExactChain
+import LeanDirac.C19Fourier
 
 /-! Momentum carried by the free spectral spinor, using the existing
 Dirac density, current, and spatial derivative on the same state. -/
@@ -8,18 +9,16 @@ namespace C19Heisenberg
 open LeanDirac Filter Topology
 open Complex (I)
 
-def shellEnergy (k : LatticeMomentum) : ℝ :=
-  Real.sqrt (chi0 ^ 2 + (c19ContinuumSpeed * k 0) ^ 2 +
-    (c19ContinuumSpeed * k 1) ^ 2 + (c19ContinuumSpeed * k 2) ^ 2)
+/-- Compatibility name for the shared reference-mass dispersion. -/
+def shellEnergy (k : LatticeMomentum) : ℝ := tangentEnergy k
 
 theorem shell_square (k : LatticeMomentum) :
     shellEnergy k ^ 2 = chi0 ^ 2 + (c19ContinuumSpeed * k 0) ^ 2 +
-      (c19ContinuumSpeed * k 1) ^ 2 + (c19ContinuumSpeed * k 2) ^ 2 :=
-  Real.sq_sqrt (by positivity)
+      (c19ContinuumSpeed * k 1) ^ 2 + (c19ContinuumSpeed * k 2) ^ 2 := by
+  simpa only [shellEnergy, chi0] using tangent_square_continuum k
 
 theorem shell_pos (k : LatticeMomentum) : 0 < shellEnergy k := by
-  unfold shellEnergy chi0
-  positivity
+  exact lt_of_lt_of_le (by norm_num : (0 : ℝ) < 19) (tangent_lower k)
 
 def spinor (k : LatticeMomentum) (q : UniformCell2) : CubicalCell4 :=
   canonicalSpectralMomentumReadout chi0 (shellEnergy k) k

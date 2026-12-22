@@ -95,6 +95,18 @@ theorem unit_slope_iff (a : Axis) (x : Site) (s : ℂ) :
 /-- Proposed momentum in lattice units. The factor -i is the complex wave convention. -/
 def momentum (a : Axis) (f : Field) : Field := fun x => -I * response a f x / 12
 
+/-- The position and momentum observables commute with complex scalar multiplication. -/
+theorem operator_mul (a : Axis) (A : Field → Field) (hA : A = position a ∨ A = momentum a)
+    (f : Field) (z : ℂ) (x : Site) : A (fun y => z * f y) x = z * A f x := by
+  rcases hA with rfl | rfl
+  · simp only [position]
+    ring
+  · have h : response a (fun y => z * f y) x = z * response a f x := by
+      rw [response_formula, response_formula, Finset.mul_sum]
+      exact Finset.sum_congr rfl fun _ _ => by ring
+    simp only [momentum, h]
+    ring
+
 /-- Position and momentum sample translated values. -/
 def overlap (a b : Axis) (f : Field) : Field := fun x =>
   (∑ d : C19Neighbor, (c19Weight d : ℂ) * (c19Coord a d : ℂ) * (c19Coord b d : ℂ) *

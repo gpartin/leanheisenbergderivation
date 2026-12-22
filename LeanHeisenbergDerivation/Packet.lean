@@ -22,6 +22,24 @@ def shift (d : Dir) : Site ≃ Site where
 def reverseDir : Dir ≃ Dir :=
   ⟨c19Reverse, c19Reverse, c19_reverse_involutive, c19_reverse_involutive⟩
 
+def massSq (s : Finset Site) (f : Field) : ℝ := ∑ x ∈ s, Complex.normSq (f x)
+
+def dev (A : Field → Field) (c : ℝ) (f : Field) : Field :=
+  fun x => A f x - (c : ℂ) * f x
+
+theorem mass_scale (s : Finset Site) (f : Field) (z : ℂ) :
+    massSq s (fun x => z * f x) = Complex.normSq z * massSq s f := by
+  simp only [massSq, map_mul, Finset.mul_sum]
+
+theorem dev_scale (s : Finset Site) (a : Axis) (A : Field → Field)
+    (hA : A = position a ∨ A = momentum a) (c : ℝ) (f : Field) (z : ℂ) :
+    massSq s (dev A c (fun x => z * f x)) = Complex.normSq z * massSq s (dev A c f) := by
+  rw [← mass_scale]
+  congr 1
+  funext x
+  simp only [dev, operator_mul a A hA]
+  ring
+
 structure Packet where
   f : Field
   s : Finset Site
@@ -45,16 +63,25 @@ def packetOf (f : Field) (t : Finset Site) (off : ∀ x ∉ t, f x = 0)
     symm
     exact Finset.sum_subset sub (fun x _ hx => by simp [off x hx])
 
+/-- Shift a weighted square without dropping a boundary contribution. -/
+theorem translate_sq (p : Packet) (d : Dir) (g : Site → ℝ) :
+    (∑ x ∈ p.s, g (shift d x) * Complex.normSq (p.f (shift d x))) =
+      ∑ x ∈ p.s, g x * Complex.normSq (p.f x) := by
+  have h := (shift d).tsum_eq (fun x => g x * Complex.normSq (p.f x))
+  rw [tsum_eq_sum (s := p.s) (fun x hx => by simp [p.halo x hx d]),
+    tsum_eq_sum (s := p.s) (fun x hx => by simp [p.off x hx])] at h
+  exact h
+
 namespace Packet
 variable (p : Packet)
 
 def dot (u v : Field) : ℂ := ∑ x ∈ p.s, conj (u x) * v x
 
-def size (u : Field) : ℝ := Real.sqrt (∑ x ∈ p.s, ‖u x‖ ^ 2)
+def size (u : Field) : ℝ := Real.sqrt (massSq p.s u)
 
 def mean (A : Field → Field) : ℝ := (p.dot p.f (A p.f)).re
 
-def centered (A : Field → Field) : Field := fun x => A p.f x - (p.mean A : ℂ) * p.f x
+def centered (A : Field → Field) : Field := dev A (p.mean A) p.f
 
 def spread (A : Field → Field) : ℝ := p.size (p.centered A)
 
@@ -63,7 +90,7 @@ def product (a : Axis) : ℝ := p.spread (position a) * p.spread (momentum a)
 theorem dot_bound (u v : Field) : ‖p.dot u v‖ ≤ p.size u * p.size v := by
   unfold dot size
   refine (norm_sum_le _ _).trans ?_
-  simpa only [norm_mul, Complex.norm_conj] using
+  simpa only [norm_mul, Complex.norm_conj, massSq, Complex.sq_norm] using
     Real.sum_mul_le_sqrt_mul_sqrt p.s (fun x => ‖u x‖) (fun x => ‖v x‖)
 
 /-- Only the first factor needs to vanish off the window and its halo. -/
@@ -123,7 +150,7 @@ theorem mean_position_real (a : Axis) :
 /-- The full centered sums have no omitted contribution outside the window. -/
 theorem full_spreads (a : Axis) (x : Site) (hx : x ∉ p.s) :
     p.centered (position a) x = 0 ∧ p.centered (momentum a) x = 0 := by
-  simp [centered, position, p.off x hx, momentum_sum, p.halo x hx]
+  simp [centered, dev, position, p.off x hx, momentum_sum, p.halo x hx]
 
 theorem centered_identity (a : Axis) :
     p.dot (p.centered (position a)) (p.centered (momentum a)) -
@@ -134,7 +161,7 @@ theorem centered_identity (a : Axis) :
   calc
     _ = p.dot p.f (position a (momentum a p.f)) - p.dot (momentum a p.f) (position a p.f)
         - (p.mean (position a) : ℂ) * (p.dot p.f (momentum a p.f) - p.dot (momentum a p.f) p.f) := by
-      simp only [dot, centered, ← Finset.sum_sub_distrib, Finset.mul_sum]
+      simp only [dot, centered, dev, ← Finset.sum_sub_distrib, Finset.mul_sum]
       apply Finset.sum_congr rfl
       intro x _
       simp only [position, map_sub, map_mul, Complex.conj_ofReal, map_intCast]

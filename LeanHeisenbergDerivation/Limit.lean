@@ -25,16 +25,24 @@ theorem weight_sum (a : Axis) : ∑ d : Dir, weight a d = 12 := by
   simp only [weight, sq, ← mul_assoc]
   exact_mod_cast h
 
+def rough (s : Finset Site) (a : Axis) (f : Field) : ℝ :=
+  ∑ d, weight a d * massSq s (fun x => f (shift d x) - f x)
+
+theorem rough_scale (s : Finset Site) (a : Axis) (f : Field) (z : ℂ) :
+    rough s a (fun x => z * f x) = Complex.normSq z * rough s a f := by
+  simp only [rough, ← mul_sub, mass_scale, Finset.mul_sum]
+  exact Finset.sum_congr rfl fun _ _ => by ring
+
 namespace Packet
 variable (p : Packet)
 
 def changeSq (d : Dir) : ℝ :=
-  ∑ x ∈ p.s, Complex.normSq (p.f (shift d x) - p.f x)
+  massSq p.s (fun x => p.f (shift d x) - p.f x)
 
 /-- Directed bond differences, without a kinetic or potential prefactor. -/
 def energy : ℝ := ∑ d : Dir, c19Weight d * p.changeSq d
 
-def directional (a : Axis) : ℝ := ∑ d : Dir, weight a d * p.changeSq d
+def directional (a : Axis) : ℝ := rough p.s a p.f
 
 def correlation (d : Dir) : ℝ :=
   ∑ x ∈ p.s, (p.f (shift d x) * conj (p.f x)).re
@@ -42,20 +50,19 @@ def correlation (d : Dir) : ℝ :=
 theorem change_nonneg (d : Dir) : 0 ≤ p.changeSq d :=
   Finset.sum_nonneg fun _ _ => Complex.normSq_nonneg _
 
-theorem directional_bounds (a : Axis) : 0 ≤ p.directional a ∧ p.directional a ≤ p.energy :=
-  ⟨Finset.sum_nonneg fun d _ => mul_nonneg (weight_bounds a d).1 (p.change_nonneg d),
+theorem directional_bounds (a : Axis) : 0 ≤ p.directional a ∧ p.directional a ≤ p.energy := by
+  change 0 ≤ (∑ d : Dir, weight a d * p.changeSq d) ∧
+    (∑ d : Dir, weight a d * p.changeSq d) ≤ p.energy
+  exact ⟨Finset.sum_nonneg fun d _ => mul_nonneg (weight_bounds a d).1 (p.change_nonneg d),
    Finset.sum_le_sum fun d _ => mul_le_mul_of_nonneg_right (weight_bounds a d).2
      (p.change_nonneg d)⟩
 
 theorem shift_unit (d : Dir) :
     ∑ x ∈ p.s, Complex.normSq (p.f (shift d x)) = 1 := by
-  have h := (shift d).tsum_eq (fun x => Complex.normSq (p.f x))
-  rw [tsum_eq_sum (s := p.s) (fun x hx => by simp [p.halo x hx d]),
-      tsum_eq_sum (s := p.s) (fun x hx => by simp [p.off x hx])] at h
-  exact h.trans p.unit
+  simpa only [one_mul, p.unit] using translate_sq p d (fun _ => 1)
 
 theorem change_eq (d : Dir) : p.changeSq d = 2 - 2 * p.correlation d := by
-  simp only [changeSq, Complex.normSq_sub, Finset.sum_sub_distrib, Finset.sum_add_distrib,
+  simp only [changeSq, massSq, Complex.normSq_sub, Finset.sum_sub_distrib, Finset.sum_add_distrib,
     ← Finset.mul_sum, shift_unit, unit, correlation]
   ring
 
@@ -90,7 +97,8 @@ theorem exact_overlap (a : Axis) :
   · rw [Complex.ofReal_re]
     have h : p.directional a = 2 * (∑ d : Dir, weight a d) -
         2 * ∑ d : Dir, weight a d * p.correlation d := by
-      simp only [directional, change_eq, Finset.mul_sum, ← Finset.sum_sub_distrib]
+      change (∑ d : Dir, weight a d * p.changeSq d) = _
+      simp only [change_eq, Finset.mul_sum, ← Finset.sum_sub_distrib]
       exact Finset.sum_congr rfl fun _ _ => by ring
     rw [weight_sum, ← p.weighted_overlap] at h
     linarith

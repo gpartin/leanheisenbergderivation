@@ -6,10 +6,6 @@ namespace C19Heisenberg
 open LeanDirac
 open Complex (I)
 
-def flux (a : Axis) (f : Field) (x : Site) : ℝ :=
-  -1 / 2 * ∑ d : Dir, (c19Coord a d : ℝ) *
-    uniformNativeOutwardBondCurrent (c19Weight d) (f x) (f (infiniteC19Neighbor x d))
-
 def represents (a : Axis) (P : Field → Field) : Prop :=
   (∀ (f : Field) (c : ℂ), P (fun x => f x + c) = P f) ∧
   ∀ f x, flux a f x = 12 * (star (f x) * P f x).re

@@ -8,12 +8,16 @@ namespace C19Heisenberg
 open LeanDirac Filter Topology
 open Complex (I)
 
+/-- Directed moment of the transverse phase current with bond counting. -/
+def flux (a : Axis) (f : Field) (x : Site) : ℝ :=
+  -1 / 2 * ∑ d : Dir, (c19Coord a d : ℝ) *
+    uniformNativeOutwardBondCurrent (c19Weight d) (f x) (f (infiniteC19Neighbor x d))
+
 /-- Pointwise, before any frequency decomposition, including interference. -/
 theorem local_bond_identity (a : Axis) (f : Field) (x : Site) :
-    -1 / 2 * ∑ d : Dir, (c19Coord a d : ℝ) *
-      uniformNativeOutwardBondCurrent (c19Weight d) (f x) (f (infiniteC19Neighbor x d)) =
+    flux a f x =
     12 * (star (f x) * momentum a f x).re := by
-  rw [momentum, response_formula]
+  rw [flux, momentum, response_formula]
   simp only [div_eq_mul_inv, Finset.mul_sum, Finset.sum_mul, Complex.re_sum]
   refine Finset.sum_congr rfl fun d _ => ?_
   simp [uniformNativeOutwardBondCurrent, uniformScalarPhasePair, Complex.mul_re,

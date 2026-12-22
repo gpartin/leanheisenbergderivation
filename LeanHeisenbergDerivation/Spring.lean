@@ -55,7 +55,7 @@ theorem response_off (q : State Site) (j : Axis) (x : Site) (hx : x ∉ p.s) (d 
   simp [bond_response, p.halo x hx d, p.off x hx]
 
 theorem spring_eq (q : State Site) (j : Axis) : p.springResponse q j = p.energy := by
-  simp only [springResponse, bond_response, energy, changeSq, Finset.mul_sum]
+  simp only [springResponse, bond_response, energy, changeSq, massSq, Finset.mul_sum]
   rw [Finset.sum_comm]
 
 theorem native_bound (q : State Site) (j a : Axis) :

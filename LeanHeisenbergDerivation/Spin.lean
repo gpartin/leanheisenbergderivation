@@ -7,38 +7,6 @@ namespace C19Heisenberg
 open LeanDirac Filter Topology
 open scoped ComplexConjugate
 
-def massSq (s : Finset Site) (f : Field) : ℝ := ∑ x ∈ s, Complex.normSq (f x)
-
-def dev (A : Field → Field) (c : ℝ) (f : Field) : Field :=
-  fun x => A f x - (c : ℂ) * f x
-
-def rough (s : Finset Site) (a : Axis) (f : Field) : ℝ :=
-  ∑ d, weight a d * massSq s (fun x => f (shift d x) - f x)
-
-theorem mass_scale (s : Finset Site) (f : Field) (z : ℂ) :
-    massSq s (fun x => z * f x) = Complex.normSq z * massSq s f := by
-  simp only [massSq, map_mul, Finset.mul_sum]
-
-theorem dev_scale (s : Finset Site) (a : Axis) (A : Field → Field)
-    (hA : A = position a ∨ A = momentum a) (c : ℝ) (f : Field) (z : ℂ) :
-    massSq s (dev A c (fun x => z * f x)) = Complex.normSq z * massSq s (dev A c f) := by
-  rw [← mass_scale]
-  congr 1
-  funext x
-  rcases hA with rfl | rfl
-  · simp only [dev, position]
-    ring
-  · have e : response a (fun y => z * f y) x = z * response a f x := by
-      rw [response_formula, response_formula, Finset.mul_sum]
-      exact Finset.sum_congr rfl fun _ _ => by ring
-    simp only [dev, momentum, e]
-    ring
-
-theorem rough_scale (s : Finset Site) (a : Axis) (f : Field) (z : ℂ) :
-    rough s a (fun x => z * f x) = Complex.normSq z * rough s a f := by
-  simp only [rough, ← mul_sub, mass_scale, Finset.mul_sum]
-  exact Finset.sum_congr rfl fun _ _ => by ring
-
 theorem component_bound (s : Finset Site) (f : Field)
     (hoff : ∀ x ∉ s, f x = 0) (hh : ∀ x ∉ s, ∀ d, f (shift d x) = 0)
     (a : Axis) (b c : ℝ) :

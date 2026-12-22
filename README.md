@@ -16,6 +16,10 @@ cubic lattice. It does not require a cosmological background or a simulation.
 | 6 | Four-component uncertainty after interference | Proved |
 | 7 | Optimality and attainment in the limit on localized rest spinors | Proved |
 
+The momentum readout is fixed by the native phase-current identity, invariance
+under constant field offsets, and a unit-ramp calibration. Together these fix
+the current gain at 12; the current identity alone is not sufficient.
+
 ## What the first two stages establish
 
 The V3.7 χ spring contributes twice the positive C19 difference operator

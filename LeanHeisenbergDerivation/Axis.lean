@@ -164,7 +164,7 @@ theorem square_response (f : Field) (x : Site) (a : Axis) :
 theorem axial_bound (p : Packet) (a : Axis) :
     p.spread (momentum a) ^ 2 ≤ p.changeSq (forward a) := by
   refine (p.min_moment (momentum a) 0).trans ?_
-  simp only [Packet.moment, Complex.ofReal_zero, zero_mul, sub_zero]
+  simp only [Packet.moment, massSq, dev, Complex.ofReal_zero, zero_mul, sub_zero]
   apply le_of_mul_le_mul_left _ (show (0:ℝ) < 12 by norm_num)
   rw [Finset.mul_sum]
   refine (Finset.sum_le_sum fun x _ => square_response p.f x a).trans ?_
