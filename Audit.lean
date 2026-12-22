@@ -31,3 +31,83 @@ run_cmd do
 #print axioms C19Heisenberg.response_affine
 #print axioms C19Heisenberg.commutator
 #print axioms C19Heisenberg.spike_response
+#check C19Heisenberg.packetOf
+#print axioms C19Heisenberg.packetOf
+#check C19Heisenberg.Packet.symmetric
+#print axioms C19Heisenberg.Packet.symmetric
+#check C19Heisenberg.Packet.heisenberg
+#print axioms C19Heisenberg.Packet.heisenberg
+#check C19Heisenberg.Packet.spring_eq
+#print axioms C19Heisenberg.Packet.spring_eq
+#check C19Heisenberg.Packet.native_bound
+#print axioms C19Heisenberg.Packet.native_bound
+#check C19Heisenberg.bound_limit
+#print axioms C19Heisenberg.bound_limit
+#check C19Heisenberg.continuum
+#print axioms C19Heisenberg.continuum
+#check C19Heisenberg.limiting_spreads
+#print axioms C19Heisenberg.limiting_spreads
+#check C19Heisenberg.cube_long_wave
+#print axioms C19Heisenberg.cube_long_wave
+#check C19Heisenberg.cube_bound_limit
+#print axioms C19Heisenberg.cube_bound_limit
+#check C19Heisenberg.momentum_character
+#print axioms C19Heisenberg.momentum_character
+#check C19Heisenberg.finite_spacing_gap
+#print axioms C19Heisenberg.finite_spacing_gap
+#check C19Heisenberg.local_bond_identity
+#print axioms C19Heisenberg.local_bond_identity
+#check C19Heisenberg.native_flux
+#print axioms C19Heisenberg.native_flux
+#check C19Heisenberg.current_error
+#print axioms C19Heisenberg.current_error
+#check C19Heisenberg.momentum_error
+#print axioms C19Heisenberg.momentum_error
+#check C19Heisenberg.scaled_error
+#print axioms C19Heisenberg.scaled_error
+#check C19Heisenberg.momentum_limit
+#print axioms C19Heisenberg.momentum_limit
+#check C19Heisenberg.spinor_readings
+#print axioms C19Heisenberg.spinor_readings
+#check C19Heisenberg.dirac_momentum
+#print axioms C19Heisenberg.dirac_momentum
+#check C19Heisenberg.electron_gap
+#print axioms C19Heisenberg.electron_gap
+#check C19Heisenberg.electron_limit
+#print axioms C19Heisenberg.electron_limit
+#check C19Heisenberg.hamiltonian_limit
+#print axioms C19Heisenberg.hamiltonian_limit
+#check C19Heisenberg.spectral_error
+#print axioms C19Heisenberg.spectral_error
+#check C19Heisenberg.spectral_bound
+#print axioms C19Heisenberg.spectral_bound
+#check C19Heisenberg.same_native_state
+#print axioms C19Heisenberg.same_native_state
+#check C19Heisenberg.represents_momentum
+#print axioms C19Heisenberg.represents_momentum
+#check C19Heisenberg.unique_momentum
+#print axioms C19Heisenberg.unique_momentum
+#check C19Heisenberg.four_component
+#print axioms C19Heisenberg.four_component
+#check C19Heisenberg.intensity_eq
+#print axioms C19Heisenberg.intensity_eq
+#check C19Heisenberg.dirac_uncertainty
+#print axioms C19Heisenberg.dirac_uncertainty
+#check C19Heisenberg.bell_variance
+#print axioms C19Heisenberg.bell_variance
+#check C19Heisenberg.axial_bound
+#print axioms C19Heisenberg.axial_bound
+#check C19Heisenberg.bell_long
+#print axioms C19Heisenberg.bell_long
+#check C19Heisenberg.sharp
+#print axioms C19Heisenberg.sharp
+#check C19Heisenberg.optimal
+#print axioms C19Heisenberg.optimal
+#check C19Heisenberg.rest_eq
+#print axioms C19Heisenberg.rest_eq
+#check C19Heisenberg.dirac_sharp
+#print axioms C19Heisenberg.dirac_sharp
+#check C19Heisenberg.unique_gain
+#print axioms C19Heisenberg.unique_gain
+#check C19Heisenberg.current_ambiguity
+#print axioms C19Heisenberg.current_ambiguity

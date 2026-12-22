@@ -29,7 +29,7 @@ Do not recast other historical actions as this one.
   `LeanDirac.c19_reverse_coord`, `c19_reverse_weight`,
   `c19_first_moment_zero` and `c19_second_moment_isotropic` from the same pin.
   Check the neighbor maps agree before using the stencil and incident APIs together.
-* The Dirac plane-wave result at `3dea633b9ffa47e35a7635211b951ea493977ada`
+* For Stages 1–4 the Dirac plane-wave result at `3dea633b9ffa47e35a7635211b951ea493977ada`
   has different hypotheses. Do not import a particle state or infer momentum
   measurement from its dispersion relation. Reuse the geometry directly.
   Mathlib is pinned to `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`.
@@ -77,3 +77,140 @@ Stages 1 and 2 passed. The source proves `spring_derivative`,
 and `spike_response`. Stage 3 starts by moving a lattice translation
 across a finite-support inner product using its opposite direction.
 The support of the translated packet must travel with the summation index.
+
+## Stage 3–4 working plan and reuse audit
+
+The HEIS-BOUND preflight for this work started at owner revision
+`fcee16ad3e4e4235960da0917e9663638da2f634` with C19Workspace
+`9d279bc01a37b62dc921368bac5083534bb66415`. Keep all pins above.
+Use the existing `C19Heisenberg.commutator`, `second`, `response_formula`
+and the C19 reverse-direction lemmas directly. Use Mathlib finite sums,
+translation equivalences and `Real.sum_mul_le_sqrt_mul_sqrt`. Generalize
+from pointwise fields to arbitrary normalized finite support on ℤ³.
+Sum on a finite set containing that support and all its one-step translates.
+Reindex via the infinite lattice, so no periodic seam or lost boundary term
+is allowed. Center both operators, use symmetry to remove the means, then
+bound the imaginary part. For Stage 4 expand the squared differences, use
+the exact second moment, compare the directional energy with the sum over
+all bonds, and exhibit normalized expanding cubes with a negligible boundary.
+
+The local Lorentz packet results at
+`94c3efda9308da76dadab1518737b65802139dff` assume a dispersion branch
+and time history. The Dirac finite-field theorem at the pin above is a
+Fourier reconstruction. Neither supplies a packet uncertainty inequality.
+The Dirac Noether counterexamples at that pin rule out identifying the
+squared norm with general mixed-frequency phase charge. The population
+and carrier bounds in LeanDarkEnergyDerivation
+`5784648612342c54cf701dff215f066fd07ae6b1` concern temporal or background
+hypotheses and are not used here. The packet norm is mathematical.
+No history, background selection or SI conversion enters this argument.
+
+For the Stage 4 action check, reuse `LeanDirac.chi_bond_state_line_exact`,
+`substrateChiSpringBond` and `infiniteC19Bond` at the C19Core pin above.
+Isolate the exact even response to adding and subtracting a packet on
+one χ component of any field pair. The centered *time* equations and
+the zero-Ψ and rest-shell counterexamples concern different derivatives.
+They cannot establish this spatial identity. Compare positive reciprocal
+rescalings of position and momentum before passing to limits.
+
+## HEIS-BOUND outcome
+
+All four mathematical stages pass within the scope above. The original
+source for Stages 1 and 2 is preserved in `Geometry.lean` and the library
+root imports all modules. The C19Core revision and action are unchanged.
+
+* **Stage 3** uses `packetOf` to construct a window for any finite support.
+  `Packet.full_spreads` checks that the centered fields vanish outside it.
+  `Packet.symmetric` reverses shifted summands on the whole lattice.
+  `Packet.uncertainty` bounds the product from below using the magnitude
+  of the overlap expectation. `Packet.heisenberg` evaluates that bound.
+* **Stage 4** uses `Packet.exact_overlap`, `Packet.energy_bound` and
+  `Packet.spring_eq` to connect the error to the native directed bonds.
+  `bound_limit` proves that the bound tends to one half even if the chosen
+  coordinate axis varies along the sequence. `continuum` gives an eventual
+  lower bound simultaneously for the three axes. `limiting_spreads` covers
+  convergent reciprocal rescalings. `cube_long_wave` and `cube_bound_limit`
+  supply an explicit family and its limiting bound.
+
+The existing `spike_response` control remains essential. At fixed lattice
+spacing, the packet concentrated on one site has zero position spread.
+The continuum statement requires smoothness in the precise sense of
+vanishing normalized bond differences. It is a statement about a lower
+bound, with no assertion that every product converges or attains it.
+
+## Momentum identification · V3.7, free transverse vacuum
+
+Working baseline f8339c10dcb33e900e5dec908e2bcab4749b5303.
+Reuse C19Core 256162ba4119650411258c4776638458ad21a481
+(cubic_character_neighbor, c19_reverse_coord, c19_reverse_weight)
+with response_formula, unit_slope_iff and weight_sum. Derive the character
+multiplier and check an axial finite-spacing obstruction.
+Import LeanDiracDerivation 3dea633b9ffa47e35a7635211b951ea493977ada
+(uniform_native_positive_axis_flux_eq_finite_c19,
+finite_c19_current_remainder_bound, normalized_positive_frequency_density,
+native_plane_wave_flux_is_dirac_current_plus_remainder,
+finiteDiracField and finiteDiracSpatialDerivative). Public search also saw
+04b9938dda. Use the workspace revision sharing the identical core.
+Compare the same free mode and spin on the infinite lattice, in lattice
+units, then test convergence after dividing by the long-wave scale.
+Keep current identification on the positive-frequency branch because
+canonical_noether_scope_is_positive_frequency_only excludes the unrestricted
+claim. The aligned rest obstructions in LeanLorentzInvariance 94c3efda93
+also caution against exact continuum kinematics at finite spacing.
+No change to either native equation, time update, SI calibration or physical
+particle identification.
+
+### Comparison and scope
+
+The C19 multiplier comes from applying the existing operator to a character.
+The positive-frequency comparison uses the imported spectral current on the
+same two-channel input. The full field bound retains all four components and
+the evolution remainder. No changes to V3.7 or earlier proof statements.
+
+Issue: Exact equality with the Dirac momentum at every wavelength fails.
+Why it matters: Finite-spacing uncertainty uses the actual C19 operator.
+Symptoms: At a four-site wavelength along any axis, its multiplier is 1 and
+the spatial Dirac momentum in lattice units is π/2.
+Expected symptoms: Universal equality would give π/2 on this same mode.
+Root cause: The finite differences compare translated phases. Reversing the
+bonds cancels cosines and leaves a sine, which agrees with its argument only
+to leading order near zero.
+Corrective action: Keep the finite-spacing correction and use the proved
+scaled limit for the free Dirac identification. A measured momentum law for
+localized electrons would require a further packet and measurement argument.
+
+## Strengthening review v1.1.0
+
+Baseline f79897250ee5803638298b65c9f8cc05cf4b6a5e and the same pinned
+C19Core 256162ba4119650411258c4776638458ad21a481 and
+LeanDiracDerivation 3dea633b9ffa47e35a7635211b951ea493977ada.
+Import local_bond_identity, Packet.centered_identity and Packet.exact_overlap.
+Use the native scalar transverse current for all inputs and constant
+reference phases to resolve uniqueness. Generalize centered uncertainty
+to one total four-component norm after coherent superposition using the
+actual canonicalSpectralMomentumReadout. Keep the interference in
+positive_packet_pointwise_native_density_is_not_dirac_density. The
+periodic_integrated_positive_packet_charge_bridge only controls totals.
+Prove optimality using binomial recurrence, summation by parts and C19
+reflection. Infinite lattice, finite support, natural units. No dynamics
+or detector assumption beyond the explicitly stated readout class.
+
+### Acceptance and adversarial checks
+
+5. Require the local flux on every field including reference phases. Determine
+   the gain with a unit phase slope. Show why a phase-current identity alone
+   leaves an imaginary diagonal ambiguity. No detector law follows.
+6. For an arbitrary nonzero finitely supported four-component spinor include
+   the complete stencil halo, apply one center and one normalization, and
+   keep all interference before computing spreads. Use the actual spectral
+   map for the mass-19 free branch. The envelope is an input at one instant.
+7. Prove optimality on all three axes with a binomial recurrence, shift
+   identities and reflection of the directed edges. Transfer to an arbitrary
+   polarization of the free rest mode with a common envelope. This is
+   optimality in the long-wave limit. A one-site spike retains zero position
+   spread. No finite-spacing lower bound of one half is asserted.
+
+Gate coverage is in Audit.lean. A passed snapshot theorem does not assert
+that localization preserves a positive-frequency subspace, that the
+envelope travels without deformation, or that Dirac density equals
+pointwise native charge. The moment definition uses the spinor norm.

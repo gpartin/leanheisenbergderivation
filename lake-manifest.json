@@ -4,6 +4,18 @@
   "packages": [
     {
       "type": "git",
+      "url": "https://github.com/gpartin/LeanDiracDerivation.git",
+      "rev": "37df34852dc3b6f22783afc296c1425771bd3384",
+      "inputRev": "37df34852dc3b6f22783afc296c1425771bd3384",
+      "subDir": null,
+      "scope": "",
+      "inherited": false,
+      "name": "LeanDiracDerivation",
+      "manifestFile": "lake-manifest.json",
+      "configFile": "lakefile.lean"
+    },
+    {
+      "type": "git",
       "url": "https://github.com/gpartin/C19Core.git",
       "rev": "256162ba4119650411258c4776638458ad21a481",
       "inputRev": "256162ba4119650411258c4776638458ad21a481",
