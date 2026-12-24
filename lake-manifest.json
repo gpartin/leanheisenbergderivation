@@ -5,8 +5,8 @@
     {
       "type": "git",
       "url": "https://github.com/gpartin/LeanDiracDerivation.git",
-      "rev": "37df34852dc3b6f22783afc296c1425771bd3384",
-      "inputRev": "37df34852dc3b6f22783afc296c1425771bd3384",
+      "rev": "75718806f18c53429acbafd907627b794a8ea7ce",
+      "inputRev": "75718806f18c53429acbafd907627b794a8ea7ce",
       "subDir": null,
       "scope": "",
       "inherited": false,
@@ -17,8 +17,8 @@
     {
       "type": "git",
       "url": "https://github.com/gpartin/C19Core.git",
-      "rev": "256162ba4119650411258c4776638458ad21a481",
-      "inputRev": "256162ba4119650411258c4776638458ad21a481",
+      "rev": "08d4e14fc0b26857a08f631224cb58794a5abeae",
+      "inputRev": "08d4e14fc0b26857a08f631224cb58794a5abeae",
       "subDir": null,
       "scope": "",
       "inherited": false,
