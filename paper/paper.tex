@@ -1,0 +1,93 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\dd}{\mathrm d}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\title{Sharp Long-Wavelength Uncertainty for C19 Lattice Spinors}
+\author{Greg Partin\\Emergent Physics Lab\\\href{https://orcid.org/0009-0004-0327-6528}{ORCID: 0009-0004-0327-6528}}
+\date{December 25, 2026}
+\begin{document}
+\sloppy
+\maketitle
+
+\begin{abstract}
+We derive a normalized directional momentum readout from the C19 spatial energy and native phase current, and establish its exact finite-spacing position--momentum uncertainty relation for finitely supported fields. The sharp long-wave lower bound is one half in natural lattice units. The formalization includes current-based uniqueness, four-component interference and a constructive saturating sequence of localized free rest spinors. At fixed spacing the commutator is a neighbor average, not the identity; a universal positive bound fails. These are rigorous statements within the declared model, not a measured violation or derivation of Planck's constant.
+\end{abstract}
+\section{Declared model}
+Let $\Psi_i,\chi_i\in\C^3$ on the cubic lattice $\Z^3$, with $\rho_\Psi=\norm{\Psi_i}^2$, $\rho_\chi=\norm{\chi_i}^2$, and $W_i=\chi_i\times\Psi_i$. The C19 neighborhood consists of the six unit face offsets of weight 2 and twelve edge offsets (exactly two nonzero entries, each $\pm1$) of weight 1. The center is not a bond. In lattice units the V3.7 substrate fixes $\chi_0=19$, $\kappa=19$, and $\chi$ kinetic weight $B=1$. On a finite periodic lattice its native action has kinetic energy $\tfrac12\sum_i(\norm{\dot\Psi_i}^2+\norm{\dot\chi_i}^2)$ and potential
+\begin{align}
+U={}&\sum_i\left[\frac{(\rho_\chi-361)^6}{4\,19^8}
++\frac{\rho_\chi\rho_\Psi}{2}+\frac{\rho_\Psi^2}{4}\right]\\
+&+\sum_{i,d}w_d\left[\frac{\norm{W_i-W_{i+d}}^2}{2\cdot361}
++\frac{\norm{\chi_i-\chi_{i+d}}^2}{2}\right]. \nonumber
+\end{align}
+Both bond directions are counted. Define
+$G_i=\sum_d w_d(W_i-W_{i+d})$ and $H_i=\sum_d w_d(\chi_i-\chi_{i+d})$. The force equations, expressed with componentwise complex conjugation denoted by an overbar, are
+\begin{align}
+\ddot{\Psi}_i&=-(\rho_\Psi+\rho_\chi)\Psi_i-\frac{2}{361}G_i\times\overline{\chi_i},\\
+\ddot{\chi}_i&=-\left(\rho_\Psi+\frac{3(\rho_\chi-361)^5}{19^8}\right)\chi_i
+-\frac{2}{361}\overline{\Psi_i}\times G_i-2H_i.
+\end{align}
+For the discrete time theorem, the left sides are replaced by the centered difference $(q_{n+1}-2q_n+q_{n-1})/h^2$ in the respective field; all right sides are evaluated at the current layer. On the infinite lattice the equations are obtained from local incident variations, not from an assumed convergent sum of background energies. These definitions are fixed inputs of the formalization, not independently established physical laws. No SI calibration is made; the readouts use normalized model units.
+
+\section{Geometry selects a spatial observable}
+For complex scalar snapshots define $L f(x)=\sum_d w_d[f(x)-f(x+d)]$ and $X_a f(x)=x_af(x)$. The bond reversal $d\mapsto-d$ gives $\sum_dw_dd_a=0$; the second moment is $\sum_dw_dd_ad_b=12\delta_{ab}$ (4 from faces and 8 from edges along each axis). Varying the native directed $\chi$ spring gives $2L$. Hence
+\begin{align}
+[X_a,L]f(x)&=\sum_d w_dd_a f(x+d),\\
+P_b&=-i[X_b,L]/12,\\
+[X_a,P_b]f(x)&=\frac{i}{12}\sum_dw_dd_ad_b f(x+d).
+\end{align}
+The divisor is fixed by unit affine slope. In fact, defining the native oriented flux as
+$J_a(f;x)=\sum_dw_dd_a\operatorname{Im}(\overline{f(x)}f(x+d))$, one obtains $J_a=12\operatorname{Re}(\overline f P_af)$. A proposed readout must ignore additive constant offsets, reproduce $J_a=g\,\operatorname{Re}(\overline f P_af)$ on all fields, and yield 1 on $1+ix_a$ at the origin. Applying the flux law to constant shifts by two independent complex references fixes both parts of the readout, and the ramp forces $g=12$. Linearity need not be assumed in the competing readout. The result is a uniqueness theorem within these explicit calibration and current requirements.
+
+For a plane wave $f(x)=e^{ik\cdot x}$, the multiplier is $p_a(k)=\frac1{12}\sum_dw_dd_a\sin(k\cdot d)$. With $|k_b|\le r$ on each axis and $t>0$ the source bounds $|p_a(tk)/t-k_a|\le4r^3t^2/3$. At $k_a=\pi/2$ with others zero, $p_a=1$, so this is not the continuum momentum at every wavelength. The positive-frequency continuum Dirac spectral comparison at mass 19 has normalized current readout $EJ_a/(12\rho)=k_a$. In the long-wave limit the lattice symbol agrees. Plane waves themselves are not finite normalized packets.
+
+\section{Exact finite-packet inequality}
+Let $\sum_x|f(x)|^2=1$ with finite support. All sums include the stencil halo so that differences are not dropped outside the original support. Reindexing $x+d$ with $-d$ shows that $P_a$ is Hermitian on finitely supported snapshots; $X_a$ is Hermitian by construction. Let $\bar X,\bar P$ denote their real means and $\Delta X=\norm{(X-\bar X)f}$, $\Delta P=\norm{(P-\bar P)f}$. Centering cancels scalar terms in the commutator and
+\[
+|\langle f,[X_a,P_a]f\rangle|
+=2|\operatorname{Im}\langle (X_a-\bar X)f,(P_a-\bar P)f\rangle|
+\le2\Delta X_a\Delta P_a.
+\]
+Define $D_a=\sum_{x,d}w_dd_a^2|f(x+d)-f(x)|^2$ and $E=\sum_{x,d}w_d|f(x+d)-f(x)|^2$. Expanding the square, translating the shifted squared norm and pairing opposite bonds yields the real normalized overlap $1-D_a/24$. It follows that
+\begin{equation}
+\boxed{\Delta X_a\Delta P_a\ge \tfrac12|1-D_a/24|\ge\tfrac12-E/48.}
+\end{equation}
+The even response of the original directed spring to adding and subtracting the packet in one $\chi$ component gives $E$ exactly, without subtracting infinite total energies. For a nonzero four-component field $F$ the same argument uses the sum of all component intensities and all component differences with one shared normalization and centering. A finite envelope applied to an actual free Dirac spectral sum retains the whole product, including interference.
+
+A spike is an exact control: its position variance vanishes, and its diagonal commutator expectation is zero. Constants give the familiar diagonal commutator response pointwise but are not normalized infinite-lattice packets. These controls rule out replacing the finite-spacing overlap by the identity.
+
+\section{Sharpness in the long-wave regime}
+A sequence with $E_n\to0$ has $\liminf_n\Delta X_a\Delta P_a\ge1/2$ uniformly in the choice of axis. Growing constant cubes prove nonemptiness of this regime, but do not establish optimality. Instead take the product of three binomial rows of order $n\ge1$, normalized in squared norm. The one-dimensional identities give variance $n^2/(8n-4)$ about $n/2$ and forward-difference squared norm $2/(n+1)$. Pairing reflected face and edge terms bounds the squared momentum variance by that difference. Thus the squared product is bounded above by
+\[
+\frac{n^2}{(4n-2)(n+1)}\le\frac14.
+\]
+All weighted neighbor differences tend to zero. The lower and upper bounds squeeze the product to $1/2$. The same envelopes applied to any nonzero polarized free rest spinor preserve normalized scalar spreads and give an explicit four-component saturating sequence. Consequently no larger constant can be a universal asymptotic lower bound.
+
+\section{Formal endpoint and scope}
+LeanPool PR \href{https://github.com/LeanPool/lean-pool/pull/1485}{\#1485} merged at \href{https://github.com/LeanPool/lean-pool/tree/3179bfef6c8e593d9b24176c487252cb351b510f}{3179bfef6c8e...}. Its \texttt{C19Heisenberg/Submission.lean} proves:
+\begin{itemize}
+\item \texttt{problem\_unique\_gain}: equivalence of the three calibration requirements with gain 12 and the specified momentum;
+\item \texttt{problem\_four\_component}: exact normalized variation bound, with halo and nonzero intensity;
+\item \texttt{problem\_optimal}: the universal eventual lower-bound property holds if and only if the constant is at most $1/2$;
+\item \texttt{problem\_dirac\_sharp}: both bound and product converge to $1/2$ on localized nonzero rest polarizations, even for varying axes.
+\end{itemize}
+Reproduction: checkout \href{https://github.com/gpartin/leanheisenbergderivation/tree/2a47943df4a08d96b7f576be3936fb00bf2bd116}{source pin 2a47943df4a0...}, use its Lean 4.36.0 toolchain, run \texttt{lake exe cache get} and \texttt{python -X utf8 verify.py}. The verifier builds and checks compiled declarations for unapproved axioms. This is a snapshot theorem; localization can mix frequency sectors and the envelope need not persist under nonlinear evolution. The limiting $1/2$ is dimensionless. Experimental momentum calibration, a physical $\hbar$, Born probabilities, and a dynamical localized particle remain separate questions. Discrete uncertainty has established antecedents \cite{discrete}; the contribution here is the precise C19-derived observable, correction and independently checkable sharpness construction.
+\section*{Data availability, verification and disclosure}
+The cited public Lean files, pinned dependencies and accepted LeanPool artifact provide the machine-checkable mathematical record. The accepted submission is not experimental validation of the substrate. The manuscript was prepared with AI assistance from the public proof and explanatory documentation. The author attribution is to the owner of the cited research; the formal statements and limitations, not this narrative alone, define the demonstrated result.
+
+\begin{thebibliography}{9}
+\bibitem{core} G. D. Partin, \emph{C19Core}, action and stationarity, pin \href{https://github.com/gpartin/C19Core/tree/256162ba4119650411258c4776638458ad21a481}{256162ba4119...}, 2026.
+\bibitem{dirac} G. D. Partin, \emph{Lean LFM-to-Dirac Derivation}, \href{https://github.com/gpartin/LeanDiracDerivation}{public Lean repository}, 2026.
+\bibitem{lean} L. de Moura and S. Ullrich, The Lean 4 theorem prover and programming language, CADE 28, pp. 625--635 (2021). \href{https://doi.org/10.1007/978-3-030-79876-5_37}{doi:10.1007/978-3-030-79876-5\_37}.
+\bibitem{discrete} A. Fern\'andez-Bertolin, \emph{Discrete Uncertainty Principles and Virial Identities}, \href{https://arxiv.org/abs/1402.5016}{arXiv:1402.5016}.
+\bibitem{artifact} G. D. Partin, \emph{LeanHeisenbergDerivation}, \href{https://github.com/gpartin/leanheisenbergderivation}{repository}; \href{https://github.com/LeanPool/lean-pool/pull/1485}{LeanPool PR 1485}, 2026.
+\end{thebibliography}
+\end{document}

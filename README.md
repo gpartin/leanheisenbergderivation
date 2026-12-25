@@ -216,3 +216,11 @@ every local proof module. Only the standard Lean axioms `propext`,
 ## License
 
 [MIT](LICENSE) © 2026 G. D. Partin.
+
+## Research manuscript
+
+Greg Partin (2026), **Sharp Long-Wavelength Uncertainty for C19 Lattice Spinors**.
+[Read the paper (PDF)](paper/paper.pdf) · [LaTeX source](paper/paper.tex) ·
+[Paper citation and license](paper/README.md).
+Published preprint: [DOI 10.5281/zenodo.25642133](https://doi.org/10.5281/zenodo.25642133).
+The manuscript is licensed under CC BY-NC-ND 4.0; the existing code license is unchanged.
