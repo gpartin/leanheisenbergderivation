@@ -224,3 +224,5 @@ Greg Partin (2026), **Sharp Long-Wavelength Uncertainty for C19 Lattice Spinors*
 [Paper citation and license](paper/README.md).
 Published preprint: [DOI 10.5281/zenodo.25642133](https://doi.org/10.5281/zenodo.25642133).
 The manuscript is licensed under CC BY-NC-ND 4.0; the existing code license is unchanged.
+
+[Support independent mathematical research](https://emergentphysicslab.com/sponsor)
