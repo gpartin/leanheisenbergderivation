@@ -7,12 +7,12 @@ name = "LeanHeisenbergDerivation"
 [[require]]
 name = "C19Core"
 git = "https://github.com/gpartin/C19Core.git"
-rev = "08d4e14fc0b26857a08f631224cb58794a5abeae"
+rev = "6e13055f085dd4d867eaabdab9ec70e44fb68b7c"
 
 [[require]]
 name = "LeanDiracDerivation"
 git = "https://github.com/gpartin/LeanDiracDerivation.git"
-rev = "75718806f18c53429acbafd907627b794a8ea7ce"
+rev = "6e7df577034c353db8ec51e49c96cfb455f3147c"
 
 [leanOptions]
 warningAsError = true
