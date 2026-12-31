@@ -3,6 +3,7 @@ defaultTargets = ["LeanHeisenbergDerivation"]
 
 [[lean_lib]]
 name = "LeanHeisenbergDerivation"
+allowNonModules = true
 
 [[require]]
 name = "C19Core"
