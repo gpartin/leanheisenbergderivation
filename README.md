@@ -197,7 +197,7 @@ outside the claim.
 
 ## Reproduce
 
-Install Lean through elan. The toolchain is Lean 4.36.0. Lake pins
+Install Lean through elan. The toolchain is Lean 4.37.0. Lake pins
 [C19Core](https://github.com/gpartin/C19Core/tree/256162ba4119650411258c4776638458ad21a481)
 and [LeanDiracDerivation](https://github.com/gpartin/LeanDiracDerivation/tree/3dea633b9ffa47e35a7635211b951ea493977ada)
 with the same core revision. C19Workspace and LeanPool are unnecessary

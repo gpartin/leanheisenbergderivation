@@ -3,16 +3,17 @@ defaultTargets = ["LeanHeisenbergDerivation"]
 
 [[lean_lib]]
 name = "LeanHeisenbergDerivation"
+allowNonModules = true
 
 [[require]]
 name = "C19Core"
 git = "https://github.com/gpartin/C19Core.git"
-rev = "08d4e14fc0b26857a08f631224cb58794a5abeae"
+rev = "0604380407f4bf6806e378802ae226bcc0826383"
 
 [[require]]
 name = "LeanDiracDerivation"
 git = "https://github.com/gpartin/LeanDiracDerivation.git"
-rev = "75718806f18c53429acbafd907627b794a8ea7ce"
+rev = "2f6c5c4ba171ca7acf96c89e79a9ff3a8f90a2d2"
 
 [leanOptions]
 warningAsError = true
