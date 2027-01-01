@@ -149,7 +149,8 @@ theorem shift_pair_window (p : Packet) (u v : Window p) (d : Dir) :
   rw [tsum_eq_sum (s := p.s) (f := g) (fun x hx => by simp [g, extend_off p u x hx]),
       tsum_eq_sum (s := p.s) (f := fun x => g ((shift d).symm x))
         (fun x hx => by simp [g, extend_off p v x hx])] at h
-  simpa only [g, Equiv.apply_symm_apply] using h.symm
+  simp only [g, Equiv.apply_symm_apply] at h
+  exact h.symm
 
 theorem momentum_symmetric_window (p : Packet) (a : Axis) (u v : Window p) :
     p.dot (extend p u) (momentum a (extend p v)) =
