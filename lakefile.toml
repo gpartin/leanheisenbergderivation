@@ -15,5 +15,10 @@ name = "LeanDiracDerivation"
 git = "https://github.com/gpartin/LeanDiracDerivation.git"
 rev = "2f6c5c4ba171ca7acf96c89e79a9ff3a8f90a2d2"
 
+[[require]]
+name = "Physlib"
+git = "https://github.com/leanprover-community/physlib.git"
+rev = "1086452ebb02c5a1390630040c8ccf2f857d510e"
+
 [leanOptions]
 warningAsError = true

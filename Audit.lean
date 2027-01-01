@@ -111,3 +111,8 @@ run_cmd do
 #print axioms C19Heisenberg.unique_gain
 #check C19Heisenberg.current_ambiguity
 #print axioms C19Heisenberg.current_ambiguity
+
+#check C19Heisenberg.PhyslibComparison.robertson_schrodinger
+#print axioms C19Heisenberg.PhyslibComparison.robertson_schrodinger
+#check C19Heisenberg.PhyslibComparison.positive_imported_bound
+#print axioms C19Heisenberg.PhyslibComparison.positive_imported_bound
