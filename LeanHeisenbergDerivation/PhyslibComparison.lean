@@ -202,16 +202,22 @@ theorem native_standard_bound_from_import (p : Packet) (a : Axis) :
   simp only [deviation_eq] at h
   simpa [Packet.product, observable] using h
 
-set_option maxHeartbeats 1000000 in
-/-- An actual normalized finite-support family has a strictly positive
-commutator bound, approaching one half. -/
-theorem positive_imported_bound (a : Axis) :
-    ∀ᶠ n : ℕ in atTop, (1 / 4 : ℝ) <
-      |1 - (cube (n+1)).directional a / 24| / 2 ∧
-      |1 - (cube (n+1)).directional a / 24| / 2 ≤ (cube (n+1)).product a := by
-  have h := bound_limit cube_long_wave (fun _ => a)
+/-- A normalized long-wave family has a strictly positive imported bound.
+The statement is abstract in the family to avoid expanding finite packet support. -/
+theorem positive_imported_bound {p : ℕ → Packet} (hp : LongWave p) (a : Axis) :
+    ∀ᶠ n : ℕ in atTop, (1 / 4 : ℝ) < |1 - (p n).directional a / 24| / 2 ∧
+      |1 - (p n).directional a / 24| / 2 ≤ (p n).product a := by
+  have h := bound_limit hp (fun _ => a)
   filter_upwards [h.eventually (gt_mem_nhds (by norm_num : (1 / 4 : ℝ) < 1/2))]
     with n hn
-  exact ⟨hn, native_standard_bound_from_import (cube (n+1)) a⟩
+  exact ⟨hn, native_standard_bound_from_import (p n) a⟩
+
+/-- Actual finite packets with a strictly positive right-hand side exist:
+apply the independently checked bound to the established normalized cube family. -/
+theorem nontrivial_witness (a : Axis) :
+    ∃ p : Packet, (1 / 4 : ℝ) < |1 - p.directional a / 24| / 2 ∧
+      |1 - p.directional a / 24| / 2 ≤ p.product a := by
+  obtain ⟨n, hn⟩ := (positive_imported_bound cube_long_wave a).exists
+  exact ⟨cube (n+1), hn⟩
 
 end C19Heisenberg.PhyslibComparison
