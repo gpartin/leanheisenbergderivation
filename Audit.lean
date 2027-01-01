@@ -119,3 +119,14 @@ run_cmd do
 
 #check C19Heisenberg.PhyslibComparison.nontrivial_witness
 #print axioms C19Heisenberg.PhyslibComparison.nontrivial_witness
+
+#check C19Heisenberg.TauCetiComparison.compressed_formalAdjoint
+#print axioms C19Heisenberg.TauCetiComparison.compressed_formalAdjoint
+#check C19Heisenberg.TauCetiComparison.composed_image
+#print axioms C19Heisenberg.TauCetiComparison.composed_image
+#check C19Heisenberg.TauCetiComparison.commutator_expectation
+#print axioms C19Heisenberg.TauCetiComparison.commutator_expectation
+#check C19Heisenberg.TauCetiComparison.teschl_native_bound
+#print axioms C19Heisenberg.TauCetiComparison.teschl_native_bound
+#check C19Heisenberg.TauCetiComparison.nontrivial_witness
+#print axioms C19Heisenberg.TauCetiComparison.nontrivial_witness
