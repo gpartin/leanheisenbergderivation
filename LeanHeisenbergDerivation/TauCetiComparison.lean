@@ -122,15 +122,19 @@ theorem read_sub (p : Packet) (f g : Field) :
   ext x
   rfl
 
+/-- The centered independent-domain Hilbert vector is exactly the centered
+native observable readout; real means come from the actual prepared packet. -/
+theorem centered_vector_eq (p : Packet) (a : Axis) (b : Bool) :
+    compressed p a b (state p a b) - (p.mean (observable a b) : ℂ) • read p p.f =
+      read p (p.centered (observable a b)) := by
+  rw [image_eq]
+  ext x
+  rfl
+
 theorem read_centered_norm (p : Packet) (a : Axis) (b : Bool) :
     ‖compressed p a b (state p a b) - (p.mean (observable a b) : ℂ) • read p p.f‖ =
       p.spread (observable a b) := by
-  rw [image_eq]
-  have hh : read p (observable a b p.f) - (p.mean (observable a b) : ℂ) • read p p.f =
-      read p (p.centered (observable a b)) := by
-    ext x
-    rfl
-  rw [hh]
+  rw [centered_vector_eq]
   unfold Packet.spread Packet.size
   apply (sq_eq_sq₀ (norm_nonneg _) (Real.sqrt_nonneg _)).mp
   rw [read_norm_sq]
@@ -243,6 +247,69 @@ theorem teschl_native_bound (p : Packet) (a : Axis) :
   change _ ≤ p.spread (position a) * p.spread (momentum a) at h
   unfold Packet.product
   linarith
+
+/-- The actual centered-domain inner product recovers the native covariance
+(in its real part), not a stipulated independent measurement statistic. -/
+theorem centered_inner_eq (p : Packet) (a : Axis) :
+    ⟪compressed p a false (state p a false) - (p.mean (position a) : ℂ) • read p p.f,
+      compressed p a true (state p a true) - (p.mean (momentum a) : ℂ) • read p p.f⟫_ℂ =
+      p.dot (p.centered (position a)) (p.centered (momentum a)) := by
+  change ⟪compressed p a false (state p a false) -
+      (p.mean (observable a false) : ℂ) • read p p.f,
+      compressed p a true (state p a true) -
+      (p.mean (observable a true) : ℂ) • read p p.f⟫_ℂ = _
+  simp only [centered_vector_eq, read_inner, observable, Bool.false_eq_true, ite_false, ite_true]
+
+/-- Centering preserves the actual expected commutator, with both products
+retaining the halo and domain established above. -/
+theorem centered_commutator_from_products (p : Packet) (a : Axis) :
+    ⟪compressed p a false (state p a false) - (p.mean (position a) : ℂ) • read p p.f,
+      compressed p a true (state p a true) - (p.mean (momentum a) : ℂ) • read p p.f⟫_ℂ -
+    ⟪compressed p a true (state p a true) - (p.mean (momentum a) : ℂ) • read p p.f,
+      compressed p a false (state p a false) - (p.mean (position a) : ℂ) • read p p.f⟫_ℂ =
+    ⟪read p p.f,
+      compressed p a false ⟨compressed p a true (state p a true), Submodule.mem_top⟩ -
+      compressed p a true ⟨compressed p a false (state p a false), Submodule.mem_top⟩⟫_ℂ := by
+  rw [commutator_expectation]
+  change ⟪compressed p a false (state p a false) -
+      (p.mean (observable a false) : ℂ) • read p p.f,
+      compressed p a true (state p a true) -
+      (p.mean (observable a true) : ℂ) • read p p.f⟫_ℂ -
+    ⟪compressed p a true (state p a true) -
+      (p.mean (observable a true) : ℂ) • read p p.f,
+      compressed p a false (state p a false) -
+      (p.mean (observable a false) : ℂ) • read p p.f⟫_ℂ = _
+  simp only [centered_vector_eq, read_inner, observable, Bool.false_eq_true, ite_false, ite_true]
+  rw [p.centered_identity, p.exact_overlap]
+
+/-- Covariance-strengthened Robertson–Schrödinger inequality with the same
+native packet hypotheses as the separate Teschl application. The real inner
+part is the native covariance, while the imaginary part comes from the actual
+compressed product commutator. Mathlib's independent Hilbert Cauchy–Schwarz
+bound controls their combined square. No variance/covariance equality is assumed. -/
+theorem robertson_schrodinger (p : Packet) (a : Axis) :
+    (p.dot (p.centered (position a)) (p.centered (momentum a))).re ^ 2 +
+      ((1 - p.directional a / 24) / 2) ^ 2 ≤ (p.product a) ^ 2 := by
+  let u := compressed p a false (state p a false) - (p.mean (position a) : ℂ) • read p p.f
+  let v := compressed p a true (state p a true) - (p.mean (momentum a) : ℂ) • read p p.f
+  have hinner : ⟪u,v⟫_ℂ = p.dot (p.centered (position a)) (p.centered (momentum a)) :=
+    centered_inner_eq p a
+  have hc := centered_commutator_from_products p a
+  rw [commutator_expectation] at hc
+  change ⟪u,v⟫_ℂ - ⟪v,u⟫_ℂ = _ at hc
+  rw [← inner_conj_symm (𝕜 := ℂ) v u] at hc
+  have hi : (⟪u,v⟫_ℂ).im = (1 - p.directional a / 24) / 2 := by
+    have him := congrArg Complex.im hc
+    change (⟪u,v⟫_ℂ).im - (conj ⟪u,v⟫_ℂ).im =
+      (I * ((1 - p.directional a / 24 : ℝ) : ℂ)).im at him
+    simp only [Complex.sub_im, Complex.conj_im, Complex.mul_im, Complex.I_re,
+      Complex.I_im, Complex.ofReal_re, Complex.ofReal_im, zero_mul, one_mul, zero_add] at him
+    linarith
+  have hu : ‖u‖ = p.spread (position a) := read_centered_norm p a false
+  have hv : ‖v‖ = p.spread (momentum a) := read_centered_norm p a true
+  have hsq := pow_le_pow_left₀ (norm_nonneg (⟪u,v⟫_ℂ)) (norm_inner_le_norm (𝕜 := ℂ) u v) 2
+  rw [Complex.sq_norm, Complex.normSq_apply, hi, hinner, hu, hv] at hsq
+  simpa [Packet.product, pow_two] using hsq
 
 def lowerBound (p : Packet) (a : Axis) : ℝ := |1 - p.directional a / 24| / 2
 

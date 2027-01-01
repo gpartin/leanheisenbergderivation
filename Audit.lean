@@ -130,3 +130,8 @@ run_cmd do
 #print axioms C19Heisenberg.TauCetiComparison.teschl_native_bound
 #check C19Heisenberg.TauCetiComparison.nontrivial_witness
 #print axioms C19Heisenberg.TauCetiComparison.nontrivial_witness
+
+#check C19Heisenberg.TauCetiComparison.centered_commutator_from_products
+#print axioms C19Heisenberg.TauCetiComparison.centered_commutator_from_products
+#check C19Heisenberg.TauCetiComparison.robertson_schrodinger
+#print axioms C19Heisenberg.TauCetiComparison.robertson_schrodinger
