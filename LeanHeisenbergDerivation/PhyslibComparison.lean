@@ -202,22 +202,27 @@ theorem native_standard_bound_from_import (p : Packet) (a : Axis) :
   simp only [deviation_eq] at h
   simpa [Packet.product, observable] using h
 
-/-- A normalized long-wave family has a strictly positive imported bound.
-The statement is abstract in the family to avoid expanding finite packet support. -/
-theorem positive_imported_bound {p : ℕ → Packet} (hp : LongWave p) (a : Axis) :
-    ∀ᶠ n : ℕ in atTop, (1 / 4 : ℝ) < |1 - (p n).directional a / 24| / 2 ∧
-      |1 - (p n).directional a / 24| / 2 ≤ (p n).product a := by
-  have h := bound_limit hp (fun _ => a)
-  filter_upwards [h.eventually (gt_mem_nhds (by norm_num : (1 / 4 : ℝ) < 1/2))]
-    with n hn
-  exact ⟨hn, native_standard_bound_from_import (p n) a⟩
+/-- The state-dependent imported lower bound, separated from the packet data. -/
+def lowerBound (p : Packet) (a : Axis) : ℝ := |1 - p.directional a / 24| / 2
 
-/-- Actual finite packets with a strictly positive right-hand side exist:
-apply the independently checked bound to the established normalized cube family. -/
+/-- A genuine native growing cube family has a strictly positive imported lower
+bound. The witness uses the proved native cube bound limit, not an assumption
+about the independent operator. -/
+theorem cube_positive (a : Axis) : ∀ᶠ n : ℕ in atTop, (1/4 : ℝ) < lowerBound (cube (n+1)) a := by
+  have hh : Tendsto (fun n => lowerBound (cube (n+1)) a) atTop (𝓝 (1/2 : ℝ)) := cube_bound_limit a
+  exact hh.eventually (gt_mem_nhds (by norm_num : (1/4 : ℝ) < 1/2))
+
+/-- An arbitrary actual packet satisfying the nontrivial lower bound also
+satisfies the independent standard-deviation inequality. -/
+theorem positive_imported_bound (p : Packet) (a : Axis) (h : (1/4 : ℝ) < lowerBound p a) :
+    (1/4 : ℝ) < p.product a :=
+  lt_of_lt_of_le h (native_standard_bound_from_import p a)
+
+/-- A concrete normalized packet with positive imported deviation product
+exists for every direction, extracted from the actual growing cube family. -/
 theorem nontrivial_witness (a : Axis) :
-    ∃ p : Packet, (1 / 4 : ℝ) < |1 - p.directional a / 24| / 2 ∧
-      |1 - p.directional a / 24| / 2 ≤ p.product a := by
-  obtain ⟨n, hn⟩ := (positive_imported_bound cube_long_wave a).exists
-  exact ⟨cube (n+1), hn⟩
+    ∃ p : Packet, (1/4 : ℝ) < lowerBound p a ∧ lowerBound p a ≤ p.product a := by
+  obtain ⟨n, hn⟩ := (cube_positive a).exists
+  exact ⟨cube (n+1), hn, native_standard_bound_from_import (cube (n+1)) a⟩
 
 end C19Heisenberg.PhyslibComparison
