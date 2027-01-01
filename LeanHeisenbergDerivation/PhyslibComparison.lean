@@ -93,11 +93,13 @@ def compressed (p : Packet) (a : Axis) (b : Bool) : Window p →ₗ.[ℂ] Window
     map_add' := by
       intro u v
       ext x
-      simp only [Submodule.coe_add, read_apply, extend_add, observable_add] <;> rfl
+      simp only [Submodule.coe_add, read_apply, extend_add, observable_add]
+      rfl
     map_smul' := by
       intro c v
       ext x
-      simp only [Submodule.coe_smul, read_apply, extend_smul, observable_mul] <;> rfl
+      simp only [Submodule.coe_smul, read_apply, extend_smul, observable_mul]
+      rfl
   }
 
 def state (p : Packet) (a : Axis) (b : Bool) : (compressed p a b).domain :=
@@ -131,13 +133,14 @@ theorem variance_eq (p : Packet) (a : Axis) (b : Bool) :
       p.spread (observable a b) ^ 2 := by
   rw [LinearPMap.variance_eq_centered_norm_sq, centered_eq, read_norm_sq]
   unfold Packet.spread Packet.size
-  rw [Real.sq_sqrt (Finset.sum_nonneg fun _ _ => Complex.normSq_nonneg _)]
+  exact (Real.sq_sqrt (Finset.sum_nonneg fun _ _ => Complex.normSq_nonneg _)).symm
 
 theorem deviation_eq (p : Packet) (a : Axis) (b : Bool) :
     LinearPMap.standardDeviation (compressed p a b) (state p a b) =
       p.spread (observable a b) := by
   unfold LinearPMap.standardDeviation
-  rw [variance_eq, Real.sqrt_sq (Real.sqrt_nonneg _)]
+  rw [variance_eq]
+  exact Real.sqrt_sq (Real.sqrt_nonneg _)
 
 theorem common_domain (p : Packet) (a : Axis) :
     ((state p a false : (compressed p a false).domain) : Window p) ∈
@@ -155,7 +158,7 @@ theorem centered_commutator_eq (p : Packet) (a : Axis) :
     LinearPMap.centered (compressed p a true) (state p a true)⟫_ℂ -
     ⟪LinearPMap.centered (compressed p a true) (state p a true),
     LinearPMap.centered (compressed p a false) (state p a false)⟫_ℂ = _
-  simp only [centered_eq, read_inner, observable, Bool.false_eq_true, if_false, if_true]
+  simp only [centered_eq, read_inner, observable, Bool.false_eq_true, ite_false, ite_true]
   rw [p.centered_identity, p.exact_overlap]
 
 theorem covariance_eq (p : Packet) (a : Axis) :
@@ -165,7 +168,7 @@ theorem covariance_eq (p : Packet) (a : Axis) :
   unfold LinearPMap.covariance
   change (⟪LinearPMap.centered (compressed p a false) (state p a false),
     LinearPMap.centered (compressed p a true) (state p a true)⟫_ℂ).re = _
-  simp only [centered_eq, read_inner, observable, Bool.false_eq_true, if_false, if_true]
+  simp only [centered_eq, read_inner, observable, Bool.false_eq_true, ite_false, ite_true]
 
 /-- The strengthened Robertson–Schrödinger bound, with native covariance and
 the exact noncanonical state-dependent coefficient. This invokes the external
@@ -183,23 +186,31 @@ theorem robertson_schrodinger (p : Packet) (a : Axis) :
   simp only [covariance_eq, variance_eq] at h
   simpa [Packet.product, observable, mul_pow] using h
 
-/-- A family of actual nonzero normalized finite-support cubes has a strictly
-positive imported commutator lower bound eventually, approaching one half.
-No globally canonical finite-dimensional commutator is postulated. -/
+/-- Direct application of the independent standard-deviation theorem to any
+prepared finite packet. The two standard deviations are not stipulated. -/
+theorem imported_standard_bound (p : Packet) (a : Axis) :
+    |1 - p.directional a / 24| / 2 ≤
+      LinearPMap.standardDeviation (compressed p a false) (state p a false) *
+      LinearPMap.standardDeviation (compressed p a true) (state p a true) :=
+  LinearPMap.state_uncertainty_of_centered_commutator
+    (compressed p a false) (compressed p a true) (state p a false)
+    (common_domain p a) (centered_commutator_eq p a)
+
+theorem native_standard_bound_from_import (p : Packet) (a : Axis) :
+    |1 - p.directional a / 24| / 2 ≤ p.product a := by
+  have h := imported_standard_bound p a
+  simp only [deviation_eq] at h
+  simpa [Packet.product, observable] using h
+
+/-- An actual normalized finite-support family has a strictly positive
+commutator bound, approaching one half. -/
 theorem positive_imported_bound (a : Axis) :
     ∀ᶠ n : ℕ in atTop, (1 / 4 : ℝ) <
       |1 - (cube (n+1)).directional a / 24| / 2 ∧
-      |1 - (cube (n+1)).directional a / 24| / 2 ≤
-        LinearPMap.standardDeviation (compressed (cube (n+1)) a false)
-          (state (cube (n+1)) a false) *
-        LinearPMap.standardDeviation (compressed (cube (n+1)) a true)
-          (state (cube (n+1)) a true) := by
+      |1 - (cube (n+1)).directional a / 24| / 2 ≤ (cube (n+1)).product a := by
   have h := bound_limit cube_long_wave (fun _ => a)
   filter_upwards [h.eventually (gt_mem_nhds (by norm_num : (1 / 4 : ℝ) < 1/2))]
     with n hn
-  exact ⟨hn, LinearPMap.state_uncertainty_of_centered_commutator
-    (compressed (cube (n+1)) a false) (compressed (cube (n+1)) a true)
-    (state (cube (n+1)) a false) (common_domain (cube (n+1)) a)
-    (centered_commutator_eq (cube (n+1)) a)⟩
+  exact ⟨hn, native_standard_bound_from_import (cube (n+1)) a⟩
 
 end C19Heisenberg.PhyslibComparison
