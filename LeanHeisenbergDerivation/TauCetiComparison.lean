@@ -260,11 +260,13 @@ theorem centered_inner_eq (p : Packet) (a : Axis) :
     ⟪compressed p a false (state p a false) - (p.mean (position a) : ℂ) • read p p.f,
       compressed p a true (state p a true) - (p.mean (momentum a) : ℂ) • read p p.f⟫_ℂ =
       p.dot (p.centered (position a)) (p.centered (momentum a)) := by
-  change ⟪compressed p a false (state p a false) -
-      (p.mean (observable a false) : ℂ) • read p p.f,
-      compressed p a true (state p a true) -
-      (p.mean (observable a true) : ℂ) • read p p.f⟫_ℂ = _
-  simp only [centered_vector_eq, read_inner, observable, Bool.false_eq_true, ite_false, ite_true]
+  have h₁ := centered_vector_eq p a false
+  have h₂ := centered_vector_eq p a true
+  change compressed p a false (state p a false) - (p.mean (position a) : ℂ) • read p p.f =
+    read p (p.centered (position a)) at h₁
+  change compressed p a true (state p a true) - (p.mean (momentum a) : ℂ) • read p p.f =
+    read p (p.centered (momentum a)) at h₂
+  rw [h₁, h₂, read_inner]
 
 /-- Centering preserves the actual expected commutator, with both products
 retaining the halo and domain established above. -/
@@ -277,16 +279,13 @@ theorem centered_commutator_from_products (p : Packet) (a : Axis) :
       compressed p a false ⟨compressed p a true (state p a true), Submodule.mem_top⟩ -
       compressed p a true ⟨compressed p a false (state p a false), Submodule.mem_top⟩⟫_ℂ := by
   rw [commutator_expectation]
-  change ⟪compressed p a false (state p a false) -
-      (p.mean (observable a false) : ℂ) • read p p.f,
-      compressed p a true (state p a true) -
-      (p.mean (observable a true) : ℂ) • read p p.f⟫_ℂ -
-    ⟪compressed p a true (state p a true) -
-      (p.mean (observable a true) : ℂ) • read p p.f,
-      compressed p a false (state p a false) -
-      (p.mean (observable a false) : ℂ) • read p p.f⟫_ℂ = _
-  simp only [centered_vector_eq, read_inner, observable, Bool.false_eq_true, ite_false, ite_true]
-  rw [p.centered_identity, p.exact_overlap]
+  have h₁ := centered_vector_eq p a false
+  have h₂ := centered_vector_eq p a true
+  change compressed p a false (state p a false) - (p.mean (position a) : ℂ) • read p p.f =
+    read p (p.centered (position a)) at h₁
+  change compressed p a true (state p a true) - (p.mean (momentum a) : ℂ) • read p p.f =
+    read p (p.centered (momentum a)) at h₂
+  rw [h₁, h₂, read_inner, read_inner, p.centered_identity, p.exact_overlap]
 
 /-- Covariance-strengthened Robertson–Schrödinger inequality with the same
 native packet hypotheses as the separate Teschl application. The real inner
@@ -308,7 +307,7 @@ theorem robertson_schrodinger (p : Packet) (a : Axis) :
     have him := congrArg Complex.im hc
     change (⟪u,v⟫_ℂ).im - (conj ⟪u,v⟫_ℂ).im =
       (I * ((1 - p.directional a / 24 : ℝ) : ℂ)).im at him
-    simp only [Complex.sub_im, Complex.conj_im, Complex.mul_im, Complex.I_re,
+    simp only [Complex.conj_im, Complex.mul_im, Complex.I_re,
       Complex.I_im, Complex.ofReal_re, Complex.ofReal_im, zero_mul, one_mul, zero_add] at him
     linarith
   have hu : ‖u‖ = p.spread (position a) := read_centered_norm p a false
