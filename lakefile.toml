@@ -1,5 +1,5 @@
 name = "LeanHeisenbergDerivation"
-defaultTargets = ["LeanHeisenbergDerivation"]
+defaultTargets = ["LeanHeisenbergDerivation", "LeanHeisenbergDerivation.TauCetiComparison"]
 
 [[lean_lib]]
 name = "LeanHeisenbergDerivation"

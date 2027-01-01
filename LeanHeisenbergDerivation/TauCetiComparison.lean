@@ -122,6 +122,12 @@ theorem read_sub (p : Packet) (f g : Field) :
   ext x
   rfl
 
+/-- Actual native means are the real Hilbert expectation with the actual
+compressed observable on the normalized prepared packet. -/
+theorem mean_inner_eq (p : Packet) (a : Axis) (b : Bool) :
+    (⟪read p p.f, compressed p a b (state p a b)⟫_ℂ).re = p.mean (observable a b) := by
+  rw [image_eq, read_inner, Packet.mean]
+
 /-- The centered independent-domain Hilbert vector is exactly the centered
 native observable readout; real means come from the actual prepared packet. -/
 theorem centered_vector_eq (p : Packet) (a : Axis) (b : Bool) :
