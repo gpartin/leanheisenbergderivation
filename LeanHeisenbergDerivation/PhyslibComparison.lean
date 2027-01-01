@@ -202,6 +202,7 @@ theorem native_standard_bound_from_import (p : Packet) (a : Axis) :
   simp only [deviation_eq] at h
   simpa [Packet.product, observable] using h
 
+set_option maxHeartbeats 1000000 in
 /-- An actual normalized finite-support family has a strictly positive
 commutator bound, approaching one half. -/
 theorem positive_imported_bound (a : Axis) :
