@@ -116,3 +116,6 @@ run_cmd do
 #print axioms C19Heisenberg.PhyslibComparison.robertson_schrodinger
 #check C19Heisenberg.PhyslibComparison.positive_imported_bound
 #print axioms C19Heisenberg.PhyslibComparison.positive_imported_bound
+
+#check C19Heisenberg.PhyslibComparison.nontrivial_witness
+#print axioms C19Heisenberg.PhyslibComparison.nontrivial_witness

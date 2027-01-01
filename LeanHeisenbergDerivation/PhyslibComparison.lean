@@ -210,7 +210,7 @@ bound. The witness uses the proved native cube bound limit, not an assumption
 about the independent operator. -/
 theorem cube_positive (a : Axis) : ∀ᶠ n : ℕ in atTop, (1/4 : ℝ) < lowerBound (cube (n+1)) a := by
   have hh : Tendsto (fun n => lowerBound (cube (n+1)) a) atTop (𝓝 (1/2 : ℝ)) := cube_bound_limit a
-  exact hh.eventually (gt_mem_nhds (by norm_num : (1/4 : ℝ) < 1/2))
+  exact hh.eventually (lt_mem_nhds (by norm_num : (1/4 : ℝ) < 1/2))
 
 /-- An arbitrary actual packet satisfying the nontrivial lower bound also
 satisfies the independent standard-deviation inequality. -/
