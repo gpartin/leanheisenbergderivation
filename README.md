@@ -195,6 +195,22 @@ These are mathematical statements about the defined spreads. A physical
 detector law, the Born rule and the value of Planck's constant remain
 outside the claim.
 
+## Accepted independent uncertainty comparison
+
+[LeanPool cleanup #1825](https://github.com/LeanPool/lean-pool/pull/1825) accepted the
+[native finite-window comparison](https://github.com/LeanPool/lean-pool/blob/174604ded865ba82bccac6dccf348b375d045255/LeanPool/C19Heisenberg/TauCetiComparison.lean).
+The actual zero-extended position and momentum observables satisfy the
+independent formal-adjoint condition in the finite Hilbert window; successive
+operator applications and the expected commutator preserve the native
+prepared-packet readout. The covariance-strengthened Robertson–Schrödinger
+bound uses the imported Mathlib Cauchy–Schwarz inequality and the exact
+state-dependent native commutator, not an assumed exact finite-spacing
+canonical commutator. For each axis there exists a normalized packet whose
+native lower bound exceeds one quarter and is bounded above by the product
+of its position and momentum spreads (`nontrivial_witness`). The proof
+does not assert a measurement law. LeanPool formal acceptance is not
+scientific peer review or empirical validation.
+
 ## Reproduce
 
 Install Lean through elan. The toolchain is Lean 4.37.0. Lake pins
